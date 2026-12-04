@@ -10,8 +10,3 @@ extension Swift::Span: __Span.`Protocol` {
         @_lifetime(borrow self) get { self }
     }
 }
-
-extension __Span.`Protocol` where Self: ~Copyable, Self: ~Escapable {
-
-    public typealias Mutable = __Span.Mutable.`Protocol`
-}
