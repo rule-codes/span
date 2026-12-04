@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Span", targets: ["Span"]),
-
-        .library(name: "Span Foundation Integration", targets: ["Span Foundation Integration"]),
-        .library(name: "Span Test Support", targets: ["Span Test Support"]),
+        .library(name: "Span", targets: ["Span"])
     ],
     traits: [
         .trait(name: "Iterator", description: "Iterator integration"),
@@ -63,27 +60,11 @@ let package = Package(
             ],
             path: "Sources/Span"
         ),
-
-        .target(
-            name: "Span Foundation Integration",
-            dependencies: [
-                .target(name: "Span")
-            ],
-            path: "Sources/Span Foundation Integration"
-        ),
-        .target(
-            name: "Span Test Support",
-            dependencies: [
-                .target(name: "Span")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Span Tests",
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "Span"),
-                .target(name: "Span Test Support"),
                 .product(name: "Index", package: "index"),
                 .product(name: "Ordinal", package: "ordinal"),
             ],

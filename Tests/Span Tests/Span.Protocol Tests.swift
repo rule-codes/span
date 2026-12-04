@@ -1,7 +1,6 @@
 import Index
 import Ordinal
 import Span
-import Span_Test_Support
 import Testing
 
 @Suite struct `Span protocols lend owned and borrowed contiguous storage` {
