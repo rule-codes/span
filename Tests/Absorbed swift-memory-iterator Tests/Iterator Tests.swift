@@ -4,7 +4,7 @@
     import Span
     import Testing
 
-    private struct BorrowedBuffer<Element: ~Copyable>: ~Copyable, ~Escapable, Span::__Span.`Protocol`, Iterable {
+    private struct BorrowedBuffer<Element: ~Copyable>: ~Copyable, ~Escapable, Span.`Protocol`, Iterable {
         let storage: Swift::Span<Element>
 
         @_lifetime(copy storage)

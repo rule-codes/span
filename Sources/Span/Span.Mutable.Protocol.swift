@@ -1,13 +1,15 @@
 public import Index
 public import Ordinal
 
-extension __Span.Mutable {
+extension Span.`Protocol` where Self: ~Copyable, Self: ~Escapable {
 
-    public protocol `Protocol`: Span.`Protocol`, ~Copyable {
+    public typealias Mutable = __SpanMutableProtocol
+}
 
-        var mutableSpan: Swift::MutableSpan<Element> { @_lifetime(&self) mutating get }
+public protocol __SpanMutableProtocol: Span.`Protocol`, ~Copyable {
 
-        @_lifetime(&self)
-        mutating func mutableSpan(count: Index<Element>.Count) -> Swift::MutableSpan<Element>
-    }
+    var mutableSpan: Swift::MutableSpan<Element> { @_lifetime(&self) mutating get }
+
+    @_lifetime(&self)
+    mutating func mutableSpan(count: Index<Element>.Count) -> Swift::MutableSpan<Element>
 }
