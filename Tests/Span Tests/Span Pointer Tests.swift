@@ -21,7 +21,7 @@ import Testing
         }
     }
 
-    struct Rejected: Error {}
+    struct Rejected: Swift.Error {}
 
     @Test
     func `a span lends its elements to a body that suspends`() async {
