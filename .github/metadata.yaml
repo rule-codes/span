@@ -1,8 +1,0 @@
-description: "The span-vending capability domain — the namespace-neutral home for the protocols a type conforms to to expose a Swift.Span / MutableSpan over its elements (with Span.Raw for untyped byte spans)."
-topics:
-  - primitives
-  - span
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
