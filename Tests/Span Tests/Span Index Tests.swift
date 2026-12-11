@@ -51,7 +51,7 @@ private struct Fixture: ~Copyable, Span.`Protocol`.Mutable {
     init() {
         let storage = UnsafeMutablePointer<Int>.allocate(capacity: 3)
         unsafe storage.initialize(repeating: 0, count: 3)
-        unsafe (self.storage = storage)
+        unsafe self.storage = storage
     }
 
     deinit {
