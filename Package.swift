@@ -34,22 +34,6 @@ let package = Package(
         ),
     ],
     targets: [
-        .testTarget(
-            name: "Absorbed swift-memory-span Tests",
-            dependencies: [
-                .target(name: "Span")
-            ],
-            path: "Tests/Absorbed swift-memory-span Tests"
-        ),
-        .testTarget(
-            name: "Absorbed swift-memory-iterator Tests",
-            dependencies: [
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Iterator", package: "iterator"),
-                .target(name: "Span", condition: .when(traits: ["Iterator"])),
-            ],
-            path: "Tests/Absorbed swift-memory-iterator Tests"
-        ),
         .target(
             name: "Span",
             dependencies: [
@@ -66,6 +50,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "Span"),
                 .product(name: "Index", package: "index"),
+                .product(name: "Iterator", package: "iterator"),
                 .product(name: "Ordinal", package: "ordinal"),
             ],
             path: "Tests/Span Tests"
