@@ -24,7 +24,7 @@ extension `Span Tests` {
 
         struct Rejected: Swift.Error {}
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a span lends its elements to a body that suspends`() async {
             let kernel = Kernel()
             let storage: [UInt8] = [1, 2, 3, 4]
@@ -36,7 +36,7 @@ extension `Span Tests` {
             #expect(count == 4)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a raw span lends its bytes to a body that suspends`() async {
             let kernel = Kernel()
             let storage: [UInt8] = [1, 2, 3]
@@ -48,7 +48,7 @@ extension `Span Tests` {
             #expect(count == 3)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `an output span keeps the count its suspending body sets`() async {
             let kernel = Kernel()
             let buffer = UnsafeMutableBufferPointer<UInt8>.allocate(capacity: 8)
@@ -65,7 +65,7 @@ extension `Span Tests` {
             #expect(output.span[3] == 3)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `an output span keeps the count when its body throws`() async {
             let kernel = Kernel()
             let buffer = UnsafeMutableBufferPointer<UInt8>.allocate(capacity: 8)
@@ -86,7 +86,7 @@ extension `Span Tests` {
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `an output raw span keeps the count its suspending body sets`() async {
             let kernel = Kernel()
             let buffer = UnsafeMutableRawBufferPointer.allocate(byteCount: 8, alignment: 1)
@@ -100,7 +100,7 @@ extension `Span Tests` {
             #expect(output.byteCount == 5)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `a synchronous body inside an async function stays synchronous`() async {
             let storage: [UInt8] = [1, 2]
             let count = storage.span.withUnsafeBufferPointer { buffer in buffer.count }
