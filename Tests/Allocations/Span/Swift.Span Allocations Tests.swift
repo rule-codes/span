@@ -4,8 +4,7 @@
     import Testing
 
     extension Allocations {
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let spanArray: [Swift.Int] = [1, 2, 3]
+        static let spanArray: [Swift.Int] = [1, 2, 3]
 
         @Test
         func `Swift::Span.span makes no allocation`() {

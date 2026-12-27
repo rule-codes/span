@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/Span/Swift.OutputRawSpan.swift withUnsafeMutableBytes precondition",
+    "digest": "08f172664ca5a21a",
+    "claim": "precondition",
+    "reason": "The condition belongs to the declaration, withUnsafeMutableBytes(_:), marked @unsafe: the body must leave in initializedCount a number from 0 to the capacity, as the synchronous withUnsafeMutableBytes(_:) of the standard library asks of its body. The body's error type is the caller's own, so the method has no error of its own to throw for a wrong count.",
+    "writer": 10053
+  },
+  {
+    "place": "Sources/Span/Swift.OutputSpan.swift withUnsafeMutableBufferPointer precondition",
+    "digest": "bea26722404261e5",
+    "claim": "precondition",
+    "reason": "The condition belongs to the declaration, withUnsafeMutableBufferPointer(_:), marked @unsafe: the body must leave in initializedCount a number from 0 to the capacity, as the synchronous withUnsafeMutableBufferPointer(_:) of the standard library asks of its body. The body's error type is the caller's own, so the method has no error of its own to throw for a wrong count.",
+    "writer": 10053
+  }
+]

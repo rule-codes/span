@@ -15,8 +15,7 @@
             }
         }
 
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) fileprivate static let iterableValues = Values(values: [1, 2, 3])
+        fileprivate static let iterableValues = Values(values: [1, 2, 3])
 
         @Test
         func `Span.Protocol.makeIterator() makes no allocation`() {
