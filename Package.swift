@@ -37,7 +37,7 @@ let package = Package(
         .target(
             name: "Span",
             dependencies: [
-                .product(name: "Iterator", package: "iterator"),
+                .product(name: "Iterator", package: "iterator", condition: .when(traits: ["Iterator"])),
                 .product(name: "Index", package: "index"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Standard Library Extensions Span", package: "standard-library-extensions"),
@@ -50,7 +50,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "Span"),
                 .product(name: "Index", package: "index"),
-                .product(name: "Iterator", package: "iterator"),
+                .product(name: "Iterator", package: "iterator", condition: .when(traits: ["Iterator"])),
                 .product(name: "Ordinal", package: "ordinal"),
             ],
             path: "Tests/Span Tests"
