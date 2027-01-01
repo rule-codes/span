@@ -14,7 +14,7 @@ extension `Span Tests`.`Span protocols lend owned and borrowed contiguous storag
 
     @Suite struct `Generic span algorithms read owned mutable and borrowed regions` {}
 
-    @Suite(.serialized) struct `No span protocol performance cases are defined` {}
+    @Suite struct `No span protocol performance cases are defined` {}
 }
 
 extension `Span Tests`.`Span protocols lend owned and borrowed contiguous storage` {
