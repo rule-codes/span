@@ -52,6 +52,7 @@ let package = Package(
                 .product(name: "Index", package: "index"),
                 .product(name: "Iterator", package: "iterator", condition: .when(traits: ["Iterator"])),
                 .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/Span Tests"
         ),
